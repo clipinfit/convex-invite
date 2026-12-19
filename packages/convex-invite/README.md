@@ -1,6 +1,7 @@
 # convex-invite
 
 Secure, reusable, single-use invitation lifecycles for Convex.
+Maintained by [CLIPIN](https://github.com/clipinfit).
 
 `convex-invite` generates 256-bit bearer tokens, stores only versioned SHA-256
 digests, and provides transactional issue, accept, decline, revoke, resend,

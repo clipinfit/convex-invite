@@ -9,5 +9,5 @@ The implemented release candidate is available from the npm `next` tag:
 npm install convex-invite@next
 ```
 
-See the [project repository](https://github.com/dciccale/convex-invite) for the
+See the [project repository](https://github.com/clipinfit/convex-invite) for the
 component source, documentation, and security guidance.

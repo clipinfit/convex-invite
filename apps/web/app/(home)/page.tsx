@@ -40,7 +40,7 @@ export default function HomePage() {
               </Link>
               <a
                 className="button secondary"
-                href="https://github.com/dciccale/convex-invite"
+                href="https://github.com/clipinfit/convex-invite"
               >
                 View source
               </a>

@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Do not open a public issue for a suspected vulnerability. Use GitHub's private
-security advisory flow for `dciccale/convex-invite` and include the affected
+security advisory flow for `clipinfit/convex-invite` and include the affected
 version, reproduction, impact, and any suggested mitigation. Maintainers should
 acknowledge a report within five business days.
 

@@ -1,5 +1,5 @@
 export const gitConfig = {
-  user: "dciccale",
+  user: "clipinfit",
   repo: "convex-invite",
   branch: "main",
 };

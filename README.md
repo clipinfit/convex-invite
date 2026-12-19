@@ -1,6 +1,7 @@
 # convex-invite
 
 Secure, reusable invitation lifecycles for Convex applications.
+Maintained by [CLIPIN](https://github.com/clipinfit).
 
 This repository is a Bun workspace managed with Turborepo and Biome.
 

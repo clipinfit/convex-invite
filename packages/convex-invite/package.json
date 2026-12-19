@@ -8,12 +8,12 @@
   "sideEffects": false,
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dciccale/convex-invite.git",
+    "url": "git+https://github.com/clipinfit/convex-invite.git",
     "directory": "packages/convex-invite"
   },
-  "homepage": "https://github.com/dciccale/convex-invite#readme",
+  "homepage": "https://github.com/clipinfit/convex-invite#readme",
   "bugs": {
-    "url": "https://github.com/dciccale/convex-invite/issues"
+    "url": "https://github.com/clipinfit/convex-invite/issues"
   },
   "keywords": [
     "convex",
