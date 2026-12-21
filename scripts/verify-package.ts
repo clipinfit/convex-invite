@@ -115,7 +115,7 @@ try {
         private: true,
         type: "module",
         dependencies: {
-          convex: "1.43.0",
+          convex: "1.46.0",
           "convex-invite": `file:${tarball}`,
         },
         devDependencies: {

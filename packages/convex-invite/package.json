@@ -1,6 +1,6 @@
 {
   "name": "convex-invite",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Secure, reusable, single-use invitation lifecycles for Convex.",
   "author": "Denis Ciccale",
   "type": "module",
@@ -74,19 +74,19 @@
     "pack:check": "npm pack --dry-run"
   },
   "peerDependencies": {
-    "convex": ">=1.43.0"
+    "convex": ">=1.46.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.7",
     "@edge-runtime/vm": "5.0.0",
     "@types/node": "24.13.3",
-    "convex": "1.43.0",
-    "convex-test": "0.0.55",
+    "convex": "1.52.0",
+    "convex-test": "0.0.76",
     "typescript": "7.0.2",
     "vite": "8.2.1",
     "vitest": "4.1.10"
   },
   "dependencies": {
-    "convex-helpers": "0.1.124"
+    "convex-helpers": "^0.1.132"
   }
 }

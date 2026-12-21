@@ -10,14 +10,14 @@
     "typecheck": "tsc -p convex/tsconfig.json --noEmit"
   },
   "dependencies": {
-    "convex": "1.43.0",
+    "convex": "1.52.0",
     "convex-invite": "workspace:*"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.7",
     "@edge-runtime/vm": "5.0.0",
     "@types/node": "24.13.3",
-    "convex-test": "0.0.55",
+    "convex-test": "0.0.76",
     "typescript": "7.0.2",
     "vite": "8.2.1",
     "vitest": "4.1.10"
