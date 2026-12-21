@@ -83,7 +83,7 @@
     "convex": "1.52.0",
     "convex-test": "0.0.76",
     "typescript": "7.0.2",
-    "vite": "8.2.1",
+    "vite": "8.4.5",
     "vitest": "4.1.10"
   },
   "dependencies": {
