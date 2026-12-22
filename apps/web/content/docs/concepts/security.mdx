@@ -30,6 +30,16 @@ Every host wrapper must:
   practical.
 </Callout>
 
+## Email queue storage
+
+The host may use a trusted email queue that stores the invitation URL in its
+message content. Restrict access to those records and configure cleanup.
+This delivery exception does not permit tokens in logs, unrelated business
+records, or application scheduled arguments. Hashes in invitation records do
+not protect readable copies in email storage.
+
+See the [delivery contract](/docs/guides/delivery#token-storage-contract).
+
 ## Atomic acceptance
 
 Acceptance and the resulting host grant belong in one top-level Convex

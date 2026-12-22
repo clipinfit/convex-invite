@@ -17,15 +17,24 @@ responsible for:
 - verifying and normalizing the invitee audience reference;
 - rate-limiting public preview and acceptance endpoints;
 - preventing tokens from entering logs, analytics, browser persistence, error
-  text, provider payload history, and referrer headers;
+  text, and referrer headers;
 - applying the domain grant in the same top-level mutation as acceptance; and
 - choosing a transport and canonical acceptance URL.
 
 Bearer URLs can still appear in browser history and reverse-proxy access logs.
-Never put a raw token in scheduled-function arguments. Minimize its lifetime
-and visibility.
-SHA-256 storage protects against accidental database disclosure but does not
-make a leaked raw token safe.
+Keep raw tokens out of application scheduled-function arguments and business
+records. The host may pass a token-bearing message to a trusted email queue.
+That queue and the mail provider may retain readable content for delivery and
+retries. This is an explicit delivery exception, not a component-wide promise
+that raw tokens never persist anywhere.
+
+Restrict access to message content, configure email cleanup, and review provider
+retention. Keep tokens out of delivery logs and public status responses.
+Invitation expiry and pruning do not remove copies in email storage.
+See the [delivery contract](docs/delivery.md#token-storage-contract).
+
+SHA-256 digests protect the invitation records. They do not protect readable
+copies in an email queue or make a leaked raw token safe.
 
 The component does not verify accounts, encrypt transport, send messages,
 authorize users, or protect an insecure host wrapper.

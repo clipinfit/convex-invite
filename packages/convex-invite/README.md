@@ -54,9 +54,11 @@ The component independently enforces JSON depth, key-count, and 16 KiB limits.
 ## Secure integration pattern
 
 Every exported host wrapper must authenticate and authorize its caller.
-Issuance returns the raw token once. Do not log, persist, or place it in
-scheduled-function arguments. A host delivery action can receive it directly
-from an internal mutation:
+Issuance returns the raw token once. Keep it out of logs, business records,
+and application scheduled-function arguments. A trusted email queue may store
+it in message content for delivery and retries. Restrict access and configure
+cleanup as described in the [delivery guide](../../docs/delivery.md).
+A host delivery action can receive the token directly from an internal mutation:
 
 ```ts
 export const issueForDelivery = internalMutation({

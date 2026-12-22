@@ -7,6 +7,30 @@ records the safe result.
 `issue()` always works without a delivery adapter. The package never performs a
 silent send when no adapter exists.
 
+## Token storage contract
+
+`convex-invite` stores token hashes and safe delivery metadata. The host must
+keep raw tokens out of logs, business records, and application scheduled
+arguments.
+
+A trusted email queue is an explicit exception. It may retain an invitation URL
+in HTML, text, or template variables for delivery and retries. Both the official
+`@convex-dev/resend` component and `@clipin/convex-emails` store queued content
+without application-level encryption. The mail provider also receives the token.
+
+Restrict access to queue records and expose only safe fields from public status
+queries. Configure email cleanup and review the mail provider's retention.
+Token expiry and invitation pruning do not delete the email content.
+
+The official Resend component requires host-triggered cleanup. Convex Emails
+also requires host-triggered cleanup; it preserves queued, processing, and
+uncertain records. Monitor those records and reconcile or cancel obsolete work.
+Neither component establishes a maximum content lifetime merely by being installed.
+
+If your application prohibits readable tokens in its queue, this integration
+does not meet that policy. Use direct delivery or a separately reviewed encrypted
+transport, and define its retry and recovery behavior.
+
 ## What the checked-in example does
 
 [`apps/example/convex/delivery.ts`](../apps/example/convex/delivery.ts) injects
@@ -73,7 +97,7 @@ import { Invitations } from "convex-invite";
 import { components } from "./_generated/api";
 
 export const resend = new Resend(components.resend, {
-  testMode: process.env.RESEND_TEST_MODE === "true",
+  testMode: true, // Set false only after configuring production delivery.
 });
 
 const invitations = new Invitations(components.invite);
@@ -129,47 +153,23 @@ Render the component inside a host Node action. Pass the HTML string to the
 injected delivery helper:
 
 ```ts
-// convex/invitationDelivery.ts
-"use node";
+// Inside the host Node action that has authenticated and authorized the sender:
+// `issued` is the result of its internal issue or resend mutation.
+const inviteUrl = new URL(
+	`/invitations/${issued.token}`,
+	appOrigin,
+).toString();
+const html = await renderProjectInviteEmail({ inviteUrl, projectName });
 
-import { renderProjectInviteEmail } from "@acme/emails";
-import { v } from "convex/values";
-import { internalAction } from "./_generated/server";
-import { invitationDelivery } from "./resend";
-
-export const sendProjectInvitation = internalAction({
-  args: {
-    scope: v.string(),
-    invitationId: v.string(),
-    token: v.string(),
-    to: v.string(),
-    projectName: v.string(),
-  },
-  returns: v.null(),
-  handler: async (ctx, args) => {
-    const appOrigin = process.env.APP_ORIGIN;
-    if (!appOrigin) throw new Error("Missing APP_ORIGIN");
-    const inviteUrl = new URL(
-      `/invitations/${args.token}`,
-      appOrigin,
-    ).toString();
-    const html = await renderProjectInviteEmail({
-      inviteUrl,
-      projectName: args.projectName,
-    });
-
-    await invitationDelivery.deliver(ctx, {
-      scope: args.scope,
-      invitationId: args.invitationId,
-      message: {
-        from: "Acme <invites@example.com>",
-        to: args.to,
-        subject: `Invitation to ${args.projectName}`,
-        html,
-      },
-    });
-    return null;
-  },
+await invitationDelivery.deliver(ctx, {
+	scope,
+	invitationId: issued.invitationId,
+	message: {
+		from: "Acme <invites@example.com>",
+		to,
+		subject: `Invitation to ${projectName}`,
+		html,
+	},
 });
 ```
 
@@ -186,9 +186,21 @@ invitation ID. Do not store a raw invitation token in that mapping.
 
 The Resend component defaults to test mode. Set `testMode: false` only when the
 sender domain and production configuration are ready. See the
-[official Convex Resend documentation](https://github.com/get-convex/resend).
+[official Convex Resend documentation](https://github.com/convex/resend).
 
 ## Ownership boundary
 
 The host owns recipients, message content, URLs, rendering, provider setup, and
 authorization. `convex-invite` owns invitation state and safe delivery metadata.
+
+## Retry and resend
+
+Issue the token and enqueue the message inside the same host action. These are
+separate transactions. If the action stops between them, inspect invitation
+state and queue state before an explicit resend.
+
+A provider retry must reuse the queued message. It must not issue a new token.
+An explicit invitation resend rotates the token. Cancel the old queued message
+where possible and track the replacement email separately. Cancellation cannot
+recall an email that the provider already accepted. Expired or rotated links
+remain invalid even if an old message arrives later.
